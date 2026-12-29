@@ -52,20 +52,20 @@ const wrap=document.querySelector("#story .wrap");wrap.replaceChildren();pages.l
 const pic=(src,c)=>{const m=el("img",c);/^(p\d|photo)\.jpeg$/.test(src)?setPic(m,src.split(".")[0]):m.src=src;m.alt="";return m};
 function sec(title,art,html){const s=el("section","pg");s.append(el("h2","",title));if(stk[art])s.append(stk[art]);s.insertAdjacentHTML("beforeend",html);wrap.append(s);pages.push(s);return s}
 
-const DONE=["Survived 2026, barely","Said “5 minutes” while still in bed","Made plans, then prayed they got cancelled","Typed “haha” with a dead straight face","Started the gym. Mentally."];
-sec("Certificate of renewal",'hello',`<p class="hand">before boarding, confirm your 2026 record</p><div class="box" id="checks">${DONE.map(t=>`<label class="tick"><input type="checkbox" checked disabled>${t}</label>`).join("")}<label class="tick final"><input type="checkbox" id="agree"><span>I agree to tolerate <b id="who"></b> for one more year</span></label></div><button class="full" id="dl" disabled>Download certificate</button>`);
-sec("Luggage check",'wrapped',`<p class="hand"><b id="hname"></b>, none of this flies to 2027. Tap or swipe it off.</p><div id="bags"></div><p class="hand" id="left"></p>`);
-const mem=sec("Memories, unfortunately",'coupon',`<p class="hand">evidence from the archives. no, you can’t delete it.</p><div id="mems"></div>`);
+const DONE=["Survived 2026, barely","Said “5 minutes” while still in bed","Made plans, then prayed they got cancelled","Typed “haha” with a dead straight face","Charged the phone at 2% like a surgery"];
+sec("Certificate of renewal",'hello',`<p class="hand">arre ruko. pehle 2026 ka hisaab</p><div class="box" id="checks">${DONE.map(t=>`<label class="tick"><input type="checkbox" checked disabled>${t}</label>`).join("")}<label class="tick final"><input type="checkbox" id="agree"><span id="oath"></span></label></div><button class="full" id="dl" disabled>Download certificate</button>`);
+sec("Luggage check",'wrapped',`<p class="hand"><b id="hname"></b>, extra baggage charge lagega. tap or swipe it off.</p><div id="bags"></div><p class="hand" id="left"></p>`);
+const mem=sec("Memories, unfortunately",'coupon',`<p class="hand">seedha gallery se. tap a photo. delete option nahi hai.</p><div id="mems"></div>`);
 mem.classList.add("fit");mem.append(tape);
 sec("In-flight mail",'letter',`<button class="mail" id="mail" aria-label="Open your letter"><img class="cute" src="p2.jpeg" data-pic="p2" alt=""></button><div class="box hand hide" id="letter"></div>`);
-const last=sec("Now landing",'seal',`<div class="box pass" id="pass"><button id="land">Stamp my passport</button></div><p class="hand">love, <span id="from"></span></p><p class="hand" id="clock"></p>`);
+const last=sec("Now landing",'seal',`<div class="box pass" id="pass"><button id="land">Stamp my passport</button></div><p class="hand" id="end"></p><p class="hand">love, <span id="from"></span></p><p class="hand" id="clock"></p>`);
 const row=el("p");row.append(...btns);last.append(row);
 
 /* luggage */
 const BAGS=["overthinking at 2 a.m.","“I’ll start Monday”","replying three days late","doubting yourself"];
 let count;
 function bags(){const list=CUR.bags||BAGS;count=list.length;$("left").textContent=`${count} bags to drop`;$("bags").replaceChildren(...list.map(t=>{const b=el("button","bag",t);b.prepend(pic(`p${list.indexOf(t)+1}.jpeg`,"cute"));let x,gone;
- const toss=dir=>{if(gone)return;gone=true;b.animate({translate:`${dir*120}vw 0`,rotate:`${dir*30}deg`},{duration:500,easing:"ease-in",fill:"forwards"}).onfinish=()=>{b.style.visibility="hidden";$("left").textContent=--count?`${count} to go`:"all clear. you’re travelling light ✨";if(!count)boom(innerWidth/2,innerHeight/2)}};
+ const toss=dir=>{if(gone)return;gone=true;b.animate({translate:`${dir*120}vw 0`,rotate:`${dir*30}deg`},{duration:500,easing:"ease-in",fill:"forwards"}).onfinish=()=>{b.style.visibility="hidden";$("left").textContent=--count?`${count} to go`:"all clear. itna halka toh exam ke baad laga tha ✨";if(!count)boom(innerWidth/2,innerHeight/2)}};
  b.onpointerdown=e=>x=e.clientX;b.onpointerup=e=>{if(Math.abs(e.clientX-x)>40)toss(Math.sign(e.clientX-x))};b.onclick=()=>toss(1);return b}))}
 
 /* memories */
@@ -82,7 +82,7 @@ $("dl").onclick=async()=>{await document.fonts.ready;const c=el("canvas");c.widt
  const box=(x,y,w,h,col)=>{g.fillStyle=C(col);g.fillRect(x,y,w,h);g.lineWidth=6;g.strokeStyle=C("#14101f");g.strokeRect(x,y,w,h)};
  const text=(t,y,size,font=F,col="#14101f")=>{g.fillStyle=C(col);g.textAlign="center";g.font=`800 ${size}px ${font}`;g.fillText(t,540,y,900)}; box(0,0,1080,1350,"#efe9ff");box(70,70,960,1230,"#14101f");box(50,50,960,1230,"#fff");box(50,50,960,230,"#ff6fb5");
  text("Certificate of Renewal",190,72);text("This certifies that",370,36);text(D.receiver,460,82,F,"#4b3bff");text("has been renewed for 2027, after completing:",530,34);
- (CUR.done||DONE).concat("Agreed to tolerate "+D.sender).forEach((t,i)=>text("✓ "+t,620+i*62,38,H));
+ (CUR.done||DONE).concat("Signed the 2027 agreement with "+D.sender).forEach((t,i)=>text("✓ "+t,620+i*62,38,H));
  box(330,1010,420,90,"#ffe552");text("NO REFUNDS",1072,44);text("issued by "+D.sender+", who is stuck with you",1180,40,H);
  const m=new Image();try{await new Promise(r=>setPic(m,"p6",r));g.drawImage(m,830,960,150,150)}catch(e){}
  const a=el("a");a.href=c.toDataURL("image/png");a.download="certificate-of-renewal.png";document.body.append(a);a.click();a.remove()};
@@ -113,9 +113,9 @@ skip.onclick=arrive;
 $("tear").onclick=()=>{if(busy)return;busy=true;play();$("ticket").classList.add("torn");timers.push(setTimeout(depart,800))};
 
 reset=()=>{stopBoard();busy=false;clearInterval(typer);bags();$("agree").checked=false;$("dl").disabled=true;$("letter").textContent="";$("letter").classList.add("hide");$("mail").classList.remove("hide");$("pass").replaceChildren(land);$("ticket").classList.remove("torn");all(".maker").forEach(b=>b.classList.toggle("hide",!!viewId))};
-render=d=>{D=d;applyPerson(d.rel);all("#checks .tick:not(.final)").forEach((l,i)=>l.lastChild.textContent=(CUR.done||DONE)[i]);$("gname").textContent=$("hname").textContent=d.receiver;$("from").textContent=d.sender;$("seat").textContent=d.rel;$("who").textContent=d.sender;reset();memories()};
+render=d=>{D=d;applyPerson(d.rel);all("#checks .tick:not(.final)").forEach((l,i)=>l.lastChild.textContent=(CUR.done||DONE)[i]);$("gname").textContent=$("hname").textContent=d.receiver;$("from").textContent=d.sender;$("seat").textContent=d.rel;$("oath").textContent=(CUR.agree||"I agree to tolerate {n} for one more year").replace("{n}",()=>d.sender);$("end").textContent=CUR.end||"";all(".tapes span").forEach(s=>s.textContent=(CUR.tape||"naya saal ✺ 2027 ✺ ").repeat(8));reset();memories()};
 
-const NEXT=["Drop my luggage","Open the memories","Check the mail","Prepare for landing",""];
+const NEXT=["Saaman check karo","Purani photos dikhao","Chitthi padho","Ab utarna hai",""];
 page=(i,push=true)=>{$("zoom")?.remove();cur=Math.max(0,Math.min(i,pages.length-1));pages.forEach((x,k)=>{x.classList.toggle("hide",k!==cur);x.classList.toggle("rv",k===cur);x.classList.toggle("in",k===cur)});
  $("back").style.visibility=cur?"visible":"hidden";$("next").style.visibility=NEXT[cur]?"visible":"hidden";$("next").textContent=NEXT[cur];$("pno").textContent=`${cur+1} / ${pages.length}`;
  if(push)history.pushState({p:cur},"",location.search+"#"+(cur+1));scrollTo(0,0)};

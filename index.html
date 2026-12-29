@@ -92,7 +92,7 @@ section{position:relative;margin:30px 0 110px}
 
 <main id="form" class="wrap hide">
  <h1>Send them a ticket to 2027</h1>
- <p class="hand">3 photos + 1 letter = a very happy human <span class="stk" data-a="party"></span></p>
+ <p class="hand">3 photos + 1 letter. cheaper than a cake, and they’ll actually keep it <span class="stk" data-a="party"></span></p>
  <div class="tapes"><span></span></div>
  <div class="box">
   <label for="sender">Your name</label><input id="sender" maxlength="30">
@@ -129,7 +129,7 @@ section{position:relative;margin:30px 0 110px}
 
 <div id="modal" class="hide" role="dialog" aria-modal="true"><div class="box">
  <div id="sPay"><h2>Almost there</h2><input id="code" placeholder="Coupon code"><p class="err" id="msg"></p><button id="apply">Apply</button><button class="full" id="pay"></button></div>
- <div id="sBusy"><span class="stk" data-a="clock"></span><p>Packing your surprise. Keep this tab open.</p></div>
+ <div id="sBusy"><span class="stk" data-a="clock"></span><p>Packing your surprise. Don’t close the tab, don’t take a call.</p></div>
  <div id="sFail"><p class="err" id="fail"></p><p>Your order is saved. You won’t be charged again.</p><p id="pid"></p><button class="full" id="retry">Retry</button></div>
  <div id="sDone"><h2>It’s ready</h2><div id="qr"></div><input id="link" readonly><button class="full" id="copy">Copy link</button></div>
  <button class="full" id="close">Close</button>
@@ -146,8 +146,9 @@ const PRICE=99, CODES={NAHH:0,NAHH1:1,LOVE:79}, PEND="ny27_pending";
 const $=i=>document.getElementById(i), all=s=>[...document.querySelectorAll(s)];
 const viewId=new URLSearchParams(location.search).get("id");
 const photos=["","",""]; let D, rel="", price=PRICE, order=null;
-const bgm=new Audio("song.mp3"); bgm.loop=true; let mute=false;
-const play=()=>{if(!mute)bgm.play().catch(()=>{})};
+const bgm=new Audio(); bgm.loop=true; let mute=false;
+/* gf + bf: song.mp3, everyone else: song1.mp3 */
+const play=()=>{const s=CUR.base==="Love"?"song.mp3":"song1.mp3";if(bgm.getAttribute("src")!==s)bgm.src=s;if(!mute)bgm.play().catch(()=>{})};
 $("mus").onclick=()=>{mute=!mute;mute?bgm.pause():play();$("mus").textContent=mute?"🔇":"🎵"};
 
 all(".stk").forEach(e=>{const v=ART[e.dataset.a];if(v.includes(".")){const i=new Image();i.alt="";setPic(i,v.split(".")[0]);e.append(i)}else e.textContent=v;
@@ -155,7 +156,7 @@ all(".stk").forEach(e=>{const v=ART[e.dataset.a];if(v.includes(".")){const i=new
  e.onpointerdown=v=>{on=1;sx=v.clientX-x;sy=v.clientY-y;e.setPointerCapture(v.pointerId)};
  e.onpointermove=v=>{if(on){x=v.clientX-sx;y=v.clientY-sy;e.style.translate=`${x}px ${y}px`}};
  e.onpointerup=e.onpointercancel=()=>on=0});
-all(".tapes span").forEach(s=>s.textContent="new year ✺ same favourite person ✺ 2027 ✺ ".repeat(8));
+all(".tapes span").forEach(s=>s.textContent="naya saal ✺ wahi purane log ✺ 2027 ✺ ".repeat(8));
 
 function go(id){["form","gate","count","story"].forEach(s=>$(s).classList.toggle("hide",s!==id));scrollTo(0,0)}
 function boom(x,y,n=40){const s=["✨","🎉","💖","⭐","🎊"];for(let i=0;i<n;i++){const e=document.createElement("span");e.className="fx";e.textContent=s[i%5];e.style.cssText=`left:${x}px;top:${y}px`;document.body.append(e);
