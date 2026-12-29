@@ -27,7 +27,24 @@ const css=document.createElement("style");css.textContent=`
 .mem .pin{position:absolute;width:76px;height:76px;aspect-ratio:1;border-radius:50%;border:3px solid var(--ink);right:-22px;top:-30px;rotate:10deg}
 .note2{background:var(--mint);margin:18px 0;rotate:2deg}.pass #stamp{margin:0;background:var(--white);animation:slam .6s both}
 .plane{position:fixed;width:180px;left:-190px;top:70%;z-index:30;pointer-events:none}
-`;document.head.append(css);
+`;css.textContent+=`
+.pg.fit{margin:0 0 56px}.fit h2{font-size:clamp(26px,7vw,38px);margin-bottom:4px}
+#mems{width:94vw;margin-left:50%;translate:-50%;display:flex;justify-content:center;align-items:flex-start;gap:2vw;padding-top:26px}
+#mems .mem{width:min(27vw,34vh,280px);margin:0;padding:8px;cursor:pointer;rotate:-4deg;transition:.25s}
+#mems .mem:nth-child(2){rotate:3deg;margin-top:26px}#mems .mem:nth-child(3){rotate:-2deg}
+#mems .mem:hover{rotate:0deg;scale:1.05;z-index:2}
+#mems .mem>b{display:block;font-size:18px;margin-top:4px}#mems .mem p{font-size:17px;line-height:1.15}
+#mems .pin{width:28%;height:auto;right:-12px;top:-20px}
+.wrap:has(.fit:not(.hide)){padding-top:14px;padding-bottom:0}
+#story .fit .stk.big{width:min(40vw,17vh);margin:4px auto 6px;padding:5px}.fit>.hand{font-size:clamp(16px,2.6vh,22px)}
+#mems{flex-wrap:nowrap;gap:2.5vw;padding-top:14px}
+#mems .mem{width:min(28vw,23vh,210px);padding:6px}#mems .mem:nth-child(2){margin-top:12px}
+#mems .mem>b{font-size:clamp(13px,2.2vh,17px)}#mems .mem p{font-size:clamp(12px,2.1vh,16px)}
+.fit .tapes{margin:16px -20px 0;font-size:17px;padding:6px 0}
+#zoom{position:fixed;inset:0;background:#14101fcc;z-index:19;display:grid;place-items:center;padding:16px;text-align:center}
+#zoom .box{width:min(92vw,400px);animation:slam .5s both}#zoom img{max-width:100%;max-height:48vh;border-radius:8px;border:2px solid var(--ink)}
+#zoom .note2{margin:8px 0 0;padding:8px;font-size:19px}`;
+document.head.append(css);
 
 const stk={};all("#story .stk.big").forEach(e=>stk[e.dataset.a]=e);
 const tape=document.querySelector("#story .tapes"),btns=["again","gen","edit"].map($);
@@ -39,7 +56,7 @@ const DONE=["Survived 2026, barely","Said “5 minutes” while still in bed","M
 sec("Certificate of renewal",'hello',`<p class="hand">before boarding, confirm your 2026 record</p><div class="box" id="checks">${DONE.map(t=>`<label class="tick"><input type="checkbox" checked disabled>${t}</label>`).join("")}<label class="tick final"><input type="checkbox" id="agree"><span>I agree to tolerate <b id="who"></b> for one more year</span></label></div><button class="full" id="dl" disabled>Download certificate</button>`);
 sec("Luggage check",'wrapped',`<p class="hand"><b id="hname"></b>, none of this flies to 2027. Tap or swipe it off.</p><div id="bags"></div><p class="hand" id="left"></p>`);
 const mem=sec("Memories, unfortunately",'coupon',`<p class="hand">evidence from the archives. no, you can’t delete it.</p><div id="mems"></div>`);
-mem.append(tape);
+mem.classList.add("fit");mem.append(tape);
 sec("In-flight mail",'letter',`<button class="mail" id="mail" aria-label="Open your letter"><img class="cute" src="p2.jpeg" alt=""></button><div class="box hand hide" id="letter"></div>`);
 const last=sec("Now landing",'seal',`<div class="box pass" id="pass"><button id="land">Stamp my passport</button></div><p class="hand">love, <span id="from"></span></p><p class="hand" id="clock"></p>`);
 const row=el("p");row.append(...btns);last.append(row);
@@ -53,8 +70,9 @@ function bags(){count=BAGS.length;$("left").textContent=`${count} bags to drop`;
 
 /* memories */
 const MEM=[["Exhibit A","looking innocent. we know better."],["Exhibit B","zero thoughts, full confidence."],["Exhibit C","somehow still my favourite. annoying."]];
-const AFTER=["Times you said “last one, promise”: too many.","Photos taken: 400. Usable: these 3."];
-function memories(){$("mems").replaceChildren();D.photos.forEach((u,i)=>{const c=el("div","box mem"+(i%2?" r":""));c.append(pic(u),pic(`p${[5,1,4][i]}.jpeg`,"pin"),el("h2","",MEM[i][0]),el("p","hand",MEM[i][1]));$("mems").append(c);if(AFTER[i])$("mems").append(el("div","box hand note2",AFTER[i]))})}
+const AFTER=["Times you said “last one, promise”: too many.","Photos taken: 400. Usable: these 3.","Delete request: rejected."];
+function zoom(u,i){const o=el("div"),c=el("div","box"),m=pic(u);o.id="zoom";c.append(m,el("h2","",MEM[i][0]),el("p","hand",MEM[i][1]),el("div","box hand note2",AFTER[i]));o.append(c);o.onclick=()=>o.remove();$("story").append(o)}
+function memories(){$("mems").replaceChildren(...D.photos.map((u,i)=>{const c=el("div","box mem");c.tabIndex=0;c.setAttribute("role","button");c.append(pic(u),pic(`p${[5,1,4][i]}.jpeg`,"pin"),el("b","",MEM[i][0]),el("p","hand",MEM[i][1]));c.onclick=()=>zoom(u,i);c.onkeydown=e=>{if(e.key==="Enter")zoom(u,i)};return c}))}
 
 /* certificate */
 $("agree").onchange=()=>{$("dl").disabled=!$("agree").checked;if($("agree").checked)boom(innerWidth/2,innerHeight/2,60)};
@@ -97,7 +115,7 @@ reset=()=>{stopBoard();busy=false;clearInterval(typer);bags();$("agree").checked
 render=d=>{D=d;$("gname").textContent=$("hname").textContent=d.receiver;$("from").textContent=d.sender;$("seat").textContent=d.rel;$("who").textContent=d.sender;reset();memories()};
 
 const NEXT=["Drop my luggage","Open the memories","Check the mail","Prepare for landing",""];
-page=(i,push=true)=>{cur=Math.max(0,Math.min(i,pages.length-1));pages.forEach((x,k)=>{x.classList.toggle("hide",k!==cur);x.classList.toggle("rv",k===cur);x.classList.toggle("in",k===cur)});
+page=(i,push=true)=>{$("zoom")?.remove();cur=Math.max(0,Math.min(i,pages.length-1));pages.forEach((x,k)=>{x.classList.toggle("hide",k!==cur);x.classList.toggle("rv",k===cur);x.classList.toggle("in",k===cur)});
  $("back").style.visibility=cur?"visible":"hidden";$("next").style.visibility=NEXT[cur]?"visible":"hidden";$("next").textContent=NEXT[cur];$("pno").textContent=`${cur+1} / ${pages.length}`;
  if(push)history.pushState({p:cur},"",location.search+"#"+(cur+1));scrollTo(0,0)};
 
