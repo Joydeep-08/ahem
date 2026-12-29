@@ -49,7 +49,7 @@ document.head.append(css);
 const stk={};all("#story .stk.big").forEach(e=>stk[e.dataset.a]=e);
 const tape=document.querySelector("#story .tapes"),btns=["again","gen","edit"].map($);
 const wrap=document.querySelector("#story .wrap");wrap.replaceChildren();pages.length=0;
-const pic=(src,c)=>{const m=el("img",c);m.src=src;m.alt="";return m};
+const pic=(src,c)=>{const m=el("img",c);/^(p\d|photo)\.jpeg$/.test(src)?setPic(m,src.split(".")[0]):m.src=src;m.alt="";return m};
 function sec(title,art,html){const s=el("section","pg");s.append(el("h2","",title));if(stk[art])s.append(stk[art]);s.insertAdjacentHTML("beforeend",html);wrap.append(s);pages.push(s);return s}
 
 const DONE=["Survived 2026, barely","Said “5 minutes” while still in bed","Made plans, then prayed they got cancelled","Typed “haha” with a dead straight face","Started the gym. Mentally."];
@@ -57,33 +57,34 @@ sec("Certificate of renewal",'hello',`<p class="hand">before boarding, confirm y
 sec("Luggage check",'wrapped',`<p class="hand"><b id="hname"></b>, none of this flies to 2027. Tap or swipe it off.</p><div id="bags"></div><p class="hand" id="left"></p>`);
 const mem=sec("Memories, unfortunately",'coupon',`<p class="hand">evidence from the archives. no, you can’t delete it.</p><div id="mems"></div>`);
 mem.classList.add("fit");mem.append(tape);
-sec("In-flight mail",'letter',`<button class="mail" id="mail" aria-label="Open your letter"><img class="cute" src="p2.jpeg" alt=""></button><div class="box hand hide" id="letter"></div>`);
+sec("In-flight mail",'letter',`<button class="mail" id="mail" aria-label="Open your letter"><img class="cute" src="p2.jpeg" data-pic="p2" alt=""></button><div class="box hand hide" id="letter"></div>`);
 const last=sec("Now landing",'seal',`<div class="box pass" id="pass"><button id="land">Stamp my passport</button></div><p class="hand">love, <span id="from"></span></p><p class="hand" id="clock"></p>`);
 const row=el("p");row.append(...btns);last.append(row);
 
 /* luggage */
 const BAGS=["overthinking at 2 a.m.","“I’ll start Monday”","replying three days late","doubting yourself"];
 let count;
-function bags(){count=BAGS.length;$("left").textContent=`${count} bags to drop`;$("bags").replaceChildren(...BAGS.map(t=>{const b=el("button","bag",t);b.prepend(pic(`p${BAGS.indexOf(t)+1}.jpeg`,"cute"));let x,gone;
+function bags(){const list=CUR.bags||BAGS;count=list.length;$("left").textContent=`${count} bags to drop`;$("bags").replaceChildren(...list.map(t=>{const b=el("button","bag",t);b.prepend(pic(`p${list.indexOf(t)+1}.jpeg`,"cute"));let x,gone;
  const toss=dir=>{if(gone)return;gone=true;b.animate({translate:`${dir*120}vw 0`,rotate:`${dir*30}deg`},{duration:500,easing:"ease-in",fill:"forwards"}).onfinish=()=>{b.style.visibility="hidden";$("left").textContent=--count?`${count} to go`:"all clear. you’re travelling light ✨";if(!count)boom(innerWidth/2,innerHeight/2)}};
  b.onpointerdown=e=>x=e.clientX;b.onpointerup=e=>{if(Math.abs(e.clientX-x)>40)toss(Math.sign(e.clientX-x))};b.onclick=()=>toss(1);return b}))}
 
 /* memories */
 const MEM=[["Exhibit A","looking innocent. we know better."],["Exhibit B","zero thoughts, full confidence."],["Exhibit C","somehow still my favourite. annoying."]];
 const AFTER=["Times you said “last one, promise”: too many.","Photos taken: 400. Usable: these 3.","Delete request: rejected."];
-function zoom(u,i){const o=el("div"),c=el("div","box"),m=pic(u);o.id="zoom";c.append(m,el("h2","",MEM[i][0]),el("p","hand",MEM[i][1]),el("div","box hand note2",AFTER[i]));o.append(c);o.onclick=()=>o.remove();$("story").append(o)}
-function memories(){$("mems").replaceChildren(...D.photos.map((u,i)=>{const c=el("div","box mem");c.tabIndex=0;c.setAttribute("role","button");c.append(pic(u),pic(`p${[5,1,4][i]}.jpeg`,"pin"),el("b","",MEM[i][0]),el("p","hand",MEM[i][1]));c.onclick=()=>zoom(u,i);c.onkeydown=e=>{if(e.key==="Enter")zoom(u,i)};return c}))}
+function zoom(u,i){const M=CUR.mem||MEM,A=CUR.after||AFTER;const o=el("div"),c=el("div","box"),m=pic(u);o.id="zoom";c.append(m,el("h2","",M[i][0]),el("p","hand",M[i][1]),el("div","box hand note2",A[i]));o.append(c);o.onclick=()=>o.remove();$("story").append(o)}
+function memories(){const M=CUR.mem||MEM;$("mems").replaceChildren(...D.photos.map((u,i)=>{const c=el("div","box mem");c.tabIndex=0;c.setAttribute("role","button");c.append(pic(u),pic(`p${[5,1,4][i]}.jpeg`,"pin"),el("b","",M[i][0]),el("p","hand",M[i][1]));c.onclick=()=>zoom(u,i);c.onkeydown=e=>{if(e.key==="Enter")zoom(u,i)};return c}))}
 
 /* certificate */
 $("agree").onchange=()=>{$("dl").disabled=!$("agree").checked;if($("agree").checked)boom(innerWidth/2,innerHeight/2,60)};
 $("dl").onclick=async()=>{await document.fonts.ready;const c=el("canvas");c.width=1080;c.height=1350;const g=c.getContext("2d"),F="'Bricolage Grotesque',sans-serif",H="'Gochi Hand',cursive";
- const box=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h);g.lineWidth=6;g.strokeStyle="#14101f";g.strokeRect(x,y,w,h)};
- const text=(t,y,size,font=F,col="#14101f")=>{g.fillStyle=col;g.textAlign="center";g.font=`800 ${size}px ${font}`;g.fillText(t,540,y,900)};
- box(0,0,1080,1350,"#efe9ff");box(70,70,960,1230,"#14101f");box(50,50,960,1230,"#fff");box(50,50,960,230,"#ff6fb5");
+  const V={"#efe9ff":"--lilac","#14101f":"--ink","#ff6fb5":"--pink","#4b3bff":"--blue","#ffe552":"--lemon"};
+ const C=c=>V[c]?getComputedStyle(document.documentElement).getPropertyValue(V[c]).trim():c;
+ const box=(x,y,w,h,col)=>{g.fillStyle=C(col);g.fillRect(x,y,w,h);g.lineWidth=6;g.strokeStyle=C("#14101f");g.strokeRect(x,y,w,h)};
+ const text=(t,y,size,font=F,col="#14101f")=>{g.fillStyle=C(col);g.textAlign="center";g.font=`800 ${size}px ${font}`;g.fillText(t,540,y,900)}; box(0,0,1080,1350,"#efe9ff");box(70,70,960,1230,"#14101f");box(50,50,960,1230,"#fff");box(50,50,960,230,"#ff6fb5");
  text("Certificate of Renewal",190,72);text("This certifies that",370,36);text(D.receiver,460,82,F,"#4b3bff");text("has been renewed for 2027, after completing:",530,34);
- DONE.concat("Agreed to tolerate "+D.sender).forEach((t,i)=>text("✓ "+t,620+i*62,38,H));
+ (CUR.done||DONE).concat("Agreed to tolerate "+D.sender).forEach((t,i)=>text("✓ "+t,620+i*62,38,H));
  box(330,1010,420,90,"#ffe552");text("NO REFUNDS",1072,44);text("issued by "+D.sender+", who is stuck with you",1180,40,H);
- const m=new Image();m.src="p6.jpeg";try{await m.decode();g.drawImage(m,830,960,150,150)}catch(e){}
+ const m=new Image();try{await new Promise(r=>setPic(m,"p6",r));g.drawImage(m,830,960,150,150)}catch(e){}
  const a=el("a");a.href=c.toDataURL("image/png");a.download="certificate-of-renewal.png";document.body.append(a);a.click();a.remove()};
 
 /* letter + stamp */
@@ -112,7 +113,7 @@ skip.onclick=arrive;
 $("tear").onclick=()=>{if(busy)return;busy=true;play();$("ticket").classList.add("torn");timers.push(setTimeout(depart,800))};
 
 reset=()=>{stopBoard();busy=false;clearInterval(typer);bags();$("agree").checked=false;$("dl").disabled=true;$("letter").textContent="";$("letter").classList.add("hide");$("mail").classList.remove("hide");$("pass").replaceChildren(land);$("ticket").classList.remove("torn");all(".maker").forEach(b=>b.classList.toggle("hide",!!viewId))};
-render=d=>{D=d;$("gname").textContent=$("hname").textContent=d.receiver;$("from").textContent=d.sender;$("seat").textContent=d.rel;$("who").textContent=d.sender;reset();memories()};
+render=d=>{D=d;applyPerson(d.rel);all("#checks .tick:not(.final)").forEach((l,i)=>l.lastChild.textContent=(CUR.done||DONE)[i]);$("gname").textContent=$("hname").textContent=d.receiver;$("from").textContent=d.sender;$("seat").textContent=d.rel;$("who").textContent=d.sender;reset();memories()};
 
 const NEXT=["Drop my luggage","Open the memories","Check the mail","Prepare for landing",""];
 page=(i,push=true)=>{$("zoom")?.remove();cur=Math.max(0,Math.min(i,pages.length-1));pages.forEach((x,k)=>{x.classList.toggle("hide",k!==cur);x.classList.toggle("rv",k===cur);x.classList.toggle("in",k===cur)});

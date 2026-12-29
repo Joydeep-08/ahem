@@ -21,7 +21,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:4px soli
 .full{width:100%;margin-top:18px}
 label{display:block;font-weight:800;margin:14px 0 5px}
 input,textarea{width:100%;font:inherit;padding:11px;border:3px solid var(--ink);border-radius:12px;background:var(--white)}
-.chips{display:flex;gap:8px}.chips button{flex:1;padding:8px;font-size:14px;background:var(--white)}.chips button.on{background:var(--mint)}
+.dd{position:relative}
+#ddbtn{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;background:var(--white);border-radius:14px;padding:12px 16px}
+#ddbtn:after{content:"▾";font-size:22px;transition:.2s}#ddbtn[aria-expanded=true]:after{rotate:180deg}
+#ddlist{position:absolute;z-index:12;left:0;right:0;top:calc(100% + 10px);display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;background:var(--white);border:3px solid var(--ink);border-radius:18px;box-shadow:7px 7px 0 var(--ink);animation:ddin .25s cubic-bezier(.2,1.5,.4,1)}
+@keyframes ddin{from{opacity:0;translate:0 -10px;scale:.95}}
+#ddlist small{grid-column:1/-1;font:20px 'Gochi Hand',cursive}
+#ddlist button{font-size:14px;padding:10px;border-width:2px;border-radius:12px;box-shadow:3px 3px 0 var(--ink);text-align:left}
+#ddlist button[aria-selected=true]{outline:3px solid var(--blue)}
 .pics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .pic{aspect-ratio:3/4;border:3px dashed var(--ink);border-radius:12px;display:grid;place-items:center;background:center/cover var(--lilac);cursor:pointer;margin:0;font-size:30px}
 .err{color:#c4004f;font-weight:800;margin-top:10px}
@@ -90,7 +97,7 @@ section{position:relative;margin:30px 0 110px}
  <div class="box">
   <label for="sender">Your name</label><input id="sender" maxlength="30">
   <label for="receiver">Their name</label><input id="receiver" maxlength="30">
-  <label>They are my</label><div class="chips" id="chips"><button class="on">Bestie</button><button>Love</button><button>Family</button></div>
+  <label id="dlab">They are my</label><div class="dd"><button type="button" id="ddbtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="dlab ddbtn">Pick your person</button><div id="ddlist" class="hide" role="listbox" aria-labelledby="dlab"></div></div>
   <label>Three photos</label><div class="pics" id="pics"></div>
   <label for="message">Your letter</label><textarea id="message" rows="5" maxlength="700"></textarea>
   <p class="err" id="err" role="alert"></p>
@@ -130,6 +137,7 @@ section{position:relative;margin:30px 0 110px}
 
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="people.js"></script>
 <script>
 /* SWAP STICKERS HERE: replace an emoji with a file, e.g. star:"assets/star.gif" */
 const ART={party:"p4.jpeg",plane:"p5.jpeg",hello:"photo.jpeg",wrapped:"p1.jpeg",letter:"p2.jpeg",open:"p4.jpeg",coupon:"p6.jpeg",seal:"p3.jpeg",clock:"p5.jpeg"};
@@ -137,12 +145,12 @@ const RZP="rzp_live_SmizRaPApu81ZS", URL_="https://sdllonxgnaxlyvtowfku.supabase
 const PRICE=99, CODES={NAHH:0,NAHH1:1,LOVE:79}, PEND="ny27_pending";
 const $=i=>document.getElementById(i), all=s=>[...document.querySelectorAll(s)];
 const viewId=new URLSearchParams(location.search).get("id");
-const photos=["","",""]; let D, rel="Bestie", price=PRICE, order=null;
+const photos=["","",""]; let D, rel="", price=PRICE, order=null;
 const bgm=new Audio("song.mp3"); bgm.loop=true; let mute=false;
 const play=()=>{if(!mute)bgm.play().catch(()=>{})};
 $("mus").onclick=()=>{mute=!mute;mute?bgm.pause():play();$("mus").textContent=mute?"🔇":"🎵"};
 
-all(".stk").forEach(e=>{const v=ART[e.dataset.a];if(v.includes(".")){const i=new Image();i.src=v;i.alt="";e.append(i)}else e.textContent=v;
+all(".stk").forEach(e=>{const v=ART[e.dataset.a];if(v.includes(".")){const i=new Image();i.alt="";setPic(i,v.split(".")[0]);e.append(i)}else e.textContent=v;
  let x=0,y=0,sx,sy,on;
  e.onpointerdown=v=>{on=1;sx=v.clientX-x;sy=v.clientY-y;e.setPointerCapture(v.pointerId)};
  e.onpointermove=v=>{if(on){x=v.clientX-sx;y=v.clientY-sy;e.style.translate=`${x}px ${y}px`}};
@@ -173,8 +181,8 @@ Family:{aw:[["Most asked question","“khana khaya?”"],["Top skill","worrying 
  letter:"I don’t say this out loud much, so I’m writing it.\n\nThank you for everything you did this year, including the things I didn’t notice at the time. So much of what feels normal to me is because of you.\n\nIn 2027 I hope you look after yourself the way you look after everyone else."}};
 function el(tag,cls,text){const e=document.createElement(tag);e.className=cls||"";if(text)e.textContent=text;return e}
 function render(d){
- D=d;$("gname").textContent=$("hname").textContent=d.receiver;$("from").textContent=d.sender;
- const t=T[d.rel]||T.Bestie, cols=["var(--lemon)","var(--pink)"];
+ D=d;applyPerson(d.rel);$("gname").textContent=$("hname").textContent=d.receiver;$("from").textContent=d.sender;
+ const t=T[CUR.base], cols=["var(--lemon)","var(--pink)"];
  $("board").replaceChildren();
  d.photos.forEach((u,i)=>{const f=el("div","box pol"),m=new Image();m.src=u;m.alt=t.caps[i];f.append(m,el("p","hand",t.caps[i]));$("board").append(f);
   if(i<2){const n=el("div","box note hand",t.notes[i]);n.style.background=cols[i];$("board").append(n)}});
@@ -215,13 +223,29 @@ $("seal").oncontextmenu=e=>e.preventDefault();
 setInterval(()=>{const s=Math.floor((new Date(2027,0,1)-Date.now())/1000);$("clock").textContent=s>0?`${s/86400|0}d ${s/3600%24|0}h ${s/60%60|0}m ${s%60}s till midnight`:"2027 is here 🎆"},1000);
 
 /* form */
-all("#chips button").forEach(b=>b.onclick=()=>{const m=$("message");if(m.value===T[rel].letter)m.value=T[b.textContent].letter;rel=b.textContent;all("#chips button").forEach(x=>x.classList.toggle("on",x===b))});
+const dd=$("ddbtn"), list=$("ddlist");
+const toggle=o=>{list.classList.toggle("hide",!o);dd.setAttribute("aria-expanded",o)};
+function pick(k){const m=$("message"),p=PEOPLE[k],old=CUR.base?CUR.letter||T[CUR.base].letter:"";
+ applyPerson(p.label);rel=p.label;if(!m.value||m.value===old)m.value=p.letter||T[p.base].letter;
+ dd.textContent=p.icon+"  "+p.label;all("#ddlist button").forEach(x=>x.setAttribute("aria-selected",x.dataset.k===k))}
+let grp;Object.entries(PEOPLE).forEach(([k,p])=>{if(p.group!==grp)list.append(el("small","",grp=p.group));
+ const b=el("button","",p.icon+"  "+p.label);b.type="button";b.dataset.k=k;b.setAttribute("role","option");b.setAttribute("aria-selected","false");
+ b.onclick=()=>{pick(k);toggle(false);dd.focus()};list.append(b)});
+dd.onclick=()=>toggle(list.classList.contains("hide"));
+document.addEventListener("click",e=>{if(!e.target.closest(".dd"))toggle(false)});
+document.querySelector(".dd").onkeydown=e=>{if(e.key==="Escape"){toggle(false);dd.focus()}
+ const d={ArrowDown:1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();toggle(true);
+ const o=all("#ddlist button"),i=o.indexOf(document.activeElement);o[i<0?0:(i+d+o.length)%o.length].focus()};
 ["📸","🤳","🫶"].forEach((em,i)=>{const l=el("label","pic",em),f=el("input","hide");f.type="file";f.accept="image/*";l.append(f);$("pics").append(l);
  f.onchange=async()=>{if(!f.files[0])return;try{const m=new Image();m.src=URL.createObjectURL(f.files[0]);await m.decode();const k=Math.min(1,900/Math.max(m.width,m.height)),c=document.createElement("canvas");c.width=m.width*k;c.height=m.height*k;c.getContext("2d").drawImage(m,0,0,c.width,c.height);photos[i]=c.toDataURL("image/jpeg",.78);l.style.backgroundImage=`url(${photos[i]})`;l.firstChild.textContent=""}catch(e){$("err").textContent="That photo couldn’t be read. Use a JPG or PNG."}}});
-$("message").value=T.Bestie.letter;
-$("preview").onclick=()=>{const [sender,receiver,message]=["sender","receiver","message"].map(i=>$(i).value.trim());
- const bad=!sender||!receiver||!message?"Add both names and a letter.":photos.includes("")?"Add all 3 photos.":"";$("err").textContent=bad;if(bad)return;
- order=null;render({sender,receiver,message,rel,photos:[...photos]});go("gate")};
+function fallbackPic(name){return new Promise(done=>{const m=new Image();setPic(m,name,()=>{
+ const k=Math.min(1,900/Math.max(m.naturalWidth,m.naturalHeight)),c=document.createElement("canvas");
+ c.width=m.naturalWidth*k;c.height=m.naturalHeight*k;c.getContext("2d").drawImage(m,0,0,c.width,c.height);
+ done(c.toDataURL("image/jpeg",.78))})})}
+$("preview").onclick=async()=>{const [sender,receiver,message]=["sender","receiver","message"].map(i=>$(i).value.trim());
+ const bad=!rel?"Pick who it’s for.":!sender||!receiver||!message?"Add both names and a letter.":"";$("err").textContent=bad;if(bad)return;
+ const pics=await Promise.all(photos.map((p,i)=>p||fallbackPic("p"+(i+1))));
+ order=null;render({sender,receiver,message,rel,photos:pics});go("gate")};
 
 /* pay + save */
 const state=s=>["sPay","sBusy","sFail","sDone"].forEach(x=>$(x).classList.toggle("hide",x!==s));
