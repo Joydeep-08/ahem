@@ -18,16 +18,16 @@ const PEOPLE={
 const COPY={
  "gf": {
   "done": [
-   "Said “kuch nahi” when it was very much something",
+   "Said “nothing” when it was very much something",
    "Took 45 mins to get “ready in 5”",
    "Said “I’m not hungry”, ate my fries",
    "Sent 14 reels, expected 14 reactions",
    "Fell asleep mid “are you sleeping?”"
   ],
   "bags": [
-   "“mere paas kapde hi nahi hai”",
+   "“I have nothing to wear”",
    "replaying one text 37 times",
-   "“nahi, tum jao, enjoy karo”",
+   "“no no, you go, have fun”",
    "crying, then saying it’s the AC"
   ],
   "mem": [
@@ -47,26 +47,26 @@ const COPY={
   "after": [
    "Photos clicked: 86. Approved by madam: 1.",
    "“Don’t post this” has been noted.",
-   "“Main moti lag rahi hu” has been rejected."
+   "“I look fat in this” has been rejected."
   ],
   "agree": "I agree to hear the full story, with all side characters, from {n}",
-  "tape": "khana khaya? ✺ ghar pahunch ke text karna ✺ miss you ✺ ",
+  "tape": "had food? ✺ text me when you reach ✺ miss you ✺ ",
   "end": "In 2027: less “hmm”, more video calls, same us.",
-  "letter": "Okay, no jokes for one minute.\n\n2026 had bad network, silly fights and a lot of “kuch nahi”. It also had you, so I’d call it a good year.\n\nYou’re the person I want to tell things to first, even the useless ones. In 2027 I want more of your long stories."
+  "letter": "Okay, no jokes for one minute.\n\n2026 had bad network, silly fights and a lot of “nothing”. It also had you, so I’d call it a good year.\n\nYou’re the person I want to tell things to first, even the useless ones. In 2027 I want more of your long stories."
  },
  "bf": {
   "done": [
-   "Said “nikal gaya” while still in a towel",
+   "Said “on the way” while still in a towel",
    "Replied “hmm” to a full paragraph",
    "Said “last match” four matches ago",
    "Forgot the date, remembered the IPL score",
    "Kept wearing the same black t-shirt"
   ],
   "bags": [
-   "“bas 5 minute”",
-   "“phone silent pe tha”",
+   "“just 5 minutes”",
+   "“my phone was on silent”",
    "acting fine when clearly not fine",
-   "“tum decide karo” then rejecting it"
+   "“you decide” then rejecting it"
   ],
   "mem": [
    [
@@ -85,16 +85,16 @@ const COPY={
   "after": [
    "Photos of me he took: blurry. All of them.",
    "Expressions available: one.",
-   "He will say “accha hai” without looking."
+   "He will say “nice” without looking."
   ],
   "agree": "I agree to repeat everything twice because {n} was “listening”",
-  "tape": "nikal gaya? ✺ sach bol ✺ reply toh kar ✺ miss you ✺ ",
+  "tape": "left or not? ✺ be honest ✺ reply na ✺ miss you ✺ ",
   "end": "In 2027: faster replies, better photos of me, same us.",
   "letter": "One serious minute, then you can go back to your game.\n\nYou act like nothing affects you, but I notice when you’re tired and still ask about my day. I notice the waiting, the drops home, the “text when you reach”.\n\nIn 2027 you can tell me the hard stuff too. I’m here."
  },
  "ffriend": {
   "done": [
-   "Said “pakka this weekend” and vanished",
+   "Said “this weekend for sure” and vanished",
    "Sent a 6 minute voice note, “quick thing”",
    "Stalked someone’s profile up to 2019",
    "Asked “what are you wearing?” then wore else",
@@ -126,23 +126,23 @@ const COPY={
    "She checked only herself in this one."
   ],
   "agree": "I agree to hate whoever {n} hates, no questions asked",
-  "tape": "sun na ✺ ek baat bataun? ✺ kisi ko mat bolna ✺ ",
+  "tape": "listen na ✺ guess what? ✺ don’t tell anyone ✺ ",
   "end": "In 2027 the Goa plan happens. Or at least the café one.",
-  "letter": "Sun, one serious minute.\n\nThis year you heard the same problem from me so many times and never once said “again?”. Okay, once. Fair.\n\nThank you for being the first person I screenshot things to. In 2027 I want good gossip and good things for you."
+  "letter": "Listen, one serious minute.\n\nThis year you heard the same problem from me so many times and never once said “again?”. Okay, once. Fair.\n\nThank you for being the first person I screenshot things to. In 2027 I want good gossip and good things for you."
  },
  "mfriend": {
   "done": [
-   "Said “bhai 2 min” from his bed",
+   "Said “bro 2 mins” from his bed",
    "Promised a treat. Treat status: unknown",
    "Took my charger like it was ancestral",
-   "Said “padhai nahi hui” then scored more",
+   "Said “I studied nothing” then scored more",
    "Replied to a serious message with a meme"
   ],
   "bags": [
-   "“bhai next month pakka”",
+   "“next month for sure, bro”",
    "the Goa trip",
    "checking the ex’s status “by mistake”",
-   "“sab badhiya” when it isn’t"
+   "“all good” when it isn’t"
   ],
   "mem": [
    [
@@ -155,7 +155,7 @@ const COPY={
    ],
    [
     "Exhibit C",
-    "bhai in name, headache in practice."
+    "brother in name, headache in practice."
    ]
   ],
   "after": [
@@ -163,23 +163,23 @@ const COPY={
    "Who paid that day? Not him.",
    "Goa: still loading."
   ],
-  "agree": "I agree to say “haan aunty, woh mere saath hai” for {n}",
-  "tape": "bhai ✺ kidhar hai ✺ treat kab ✺ scene kya hai ✺ ",
+  "agree": "I agree to say “yes aunty, he’s with me” for {n}",
+  "tape": "bro ✺ where are you ✺ treat when ✺ what’s the scene ✺ ",
   "end": "In 2027 you pay at least once. Manifesting.",
-  "letter": "Bhai, one serious minute, don’t make it weird.\n\nYou showed up this year, mostly late, but you showed up. Half my stupid stories have you in them and the other half I told you first.\n\nIn 2027 I hope things work out for you. And if they don’t, chai is on me."
+  "letter": "Bro, one serious minute, don’t make it weird.\n\nYou showed up this year, mostly late, but you showed up. Half my stupid stories have you in them and the other half I told you first.\n\nIn 2027 I hope things work out for you. And if they don’t, chai is on me."
  },
  "mother": {
   "done": [
-   "Asked “khana khaya?” 1,000+ times",
+   "Asked “had your food?” 1,000+ times",
    "Said “I’m not hungry” so we could eat more",
    "Found things we swore were lost",
    "Forwarded “good morning” with flowers",
-   "Said “main thik hu” while clearly tired"
+   "Said “I’m fine” while clearly tired"
   ],
   "bags": [
    "worrying when I don’t pick up in one ring",
    "saving the good cups for guests who never come",
-   "“mera kya hai, tum log khao”",
+   "“don’t worry about me, you all eat”",
    "doing everything alone, then saying nobody helps"
   ],
   "mem": [
@@ -189,7 +189,7 @@ const COPY={
    ],
    [
     "Exhibit B",
-    "photo taken after “abhi nahi, baal kharab hai”."
+    "photo taken after “not now, my hair is a mess”."
    ],
    [
     "Exhibit C",
@@ -197,18 +197,18 @@ const COPY={
    ]
   ],
   "after": [
-   "Dabba count in the fridge: classified.",
+   "Number of boxes in the fridge: classified.",
    "She zoomed in and only checked on me.",
-   "The ice cream box still has dhaniya in it."
+   "The ice cream box still has coriander in it."
   ],
   "agree": "I agree to pick up {n}’s call before it cuts",
-  "tape": "khana khaya? ✺ sweater pehen ✺ phone rakh ✺ ",
+  "tape": "eat something ✺ wear a sweater ✺ keep that phone ✺ ",
   "end": "In 2027 you rest first. We’ll manage. Mostly.",
   "letter": "Maa, I don’t say this properly, so I’m writing it.\n\nYou ask if I’ve eaten even when we’ve just fought. You remember everything for everyone and act like it’s nothing. It isn’t.\n\nIn 2027 eat hot food, sit down once in a while, and buy something only for yourself."
  },
  "father": {
   "done": [
-   "Said “paise ped pe ugte hain?”",
+   "Asked “does money grow on trees?”",
    "Switched off fans in empty rooms",
    "Said “no need” to a gift, then used it daily",
    "Dozed off, then said “I’m watching”",
@@ -216,8 +216,8 @@ const COPY={
   ],
   "bags": [
    "carrying every tension quietly",
-   "“abhi ye phone chal raha hai, kyun lena”",
-   "skipping the doctor because “kuch nahi hua”",
+   "“this phone still works, why buy a new one”",
+   "skipping the doctor because “it’s nothing”",
    "typing with one finger, in full anger"
   ],
   "mem": [
@@ -237,25 +237,25 @@ const COPY={
   "after": [
    "He asked how much this website cost.",
    "Photo pose: attention. Always.",
-   "He will see this and say “theek hai”."
+   "He will see this and say “okay, good”."
   ],
   "agree": "I agree to switch off the geyser when {n} asks the first time",
-  "tape": "light band karo ✺ kab aaoge ✺ paise hain na? ✺ ",
+  "tape": "switch off the light ✺ when are you coming? ✺ need money? ✺ ",
   "end": "In 2027 you get that checkup done. No arguing.",
-  "letter": "Papa, this is awkward for both of us, so I’ll be quick.\n\nYou rarely say much. But the lift to the station, the “paise hain na?”, the waiting up: I got all of it.\n\nIn 2027 look after your health and spend something on yourself without checking the price twice."
+  "letter": "Papa, this is awkward for both of us, so I’ll be quick.\n\nYou rarely say much. But the lift to the station, the “do you have money?”, the waiting up: I got all of it.\n\nIn 2027 look after your health and spend something on yourself without checking the price twice."
  },
  "sister": {
   "done": [
    "“Borrowed” things with no return date",
-   "Threatened “mummy ko bataungi”",
+   "Threatened “I’ll tell mummy”",
    "Took 200 selfies in one lighting",
    "Said “get out” and then “wait, listen”",
    "Ate the last piece and looked shocked"
   ],
   "bags": [
-   "“tune mera charger liya?”",
+   "“did you take my charger?”",
    "keeping receipts of my mistakes from 2014",
-   "“mere paas pehenne ko kuch nahi”",
+   "“I have nothing to wear”",
    "acting like she doesn’t care (she does)"
   ],
   "mem": [
@@ -278,23 +278,23 @@ const COPY={
    "Mummy’s favourite, allegedly."
   ],
   "agree": "I agree to keep {n}’s secrets, until the next fight",
-  "tape": "mummyyy ✺ meri cheez mat chhuo ✺ sun na ✺ ",
+  "tape": "mummyyy ✺ don’t touch my things ✺ listen na ✺ ",
   "end": "In 2027 you return one thing. Just one.",
   "letter": "Okay, don’t screenshot this.\n\nWe fight over chargers and the window seat, but you’re the only one who gets our family jokes without explanation.\n\nIn 2027 I hope you get what you’re working for. I’ll still annoy you, that’s free."
  },
  "brother": {
   "done": [
-   "Said “kisne khaya?” with crumbs on his face",
+   "Asked “who ate it?” with crumbs on his face",
    "Fought for the remote, then used his phone",
-   "Answered “bahar” to “where are you going?”",
+   "Answered “out” to “where are you going?”",
    "Finished the data hotspot, no remorse",
-   "Said “mera kaam nahi hai” from the sofa"
+   "Said “not my job” from the sofa"
   ],
   "bags": [
-   "“last game, pakka”",
+   "“last game, promise”",
    "sleeping at 4, waking at “afternoon”",
    "the pile of clothes on the chair",
-   "“mujhe kya pata” as a personality"
+   "“how would I know” as a personality"
   ],
   "mem": [
    [
@@ -316,7 +316,7 @@ const COPY={
    "Still owes me ₹50 from Rakhi."
   ],
   "agree": "I agree to share the hotspot with {n}, under protest",
-  "tape": "pani la de ✺ remote de ✺ mummy bula rahi hai ✺ ",
+  "tape": "get me water ✺ give the remote ✺ mummy’s calling ✺ ",
   "end": "In 2027 you get your own water. Big year.",
   "letter": "One serious minute, no making faces.\n\nYou irritate me daily and the house is weirdly quiet when you’re not doing it. I notice when you stick up for me and then pretend you didn’t.\n\nIn 2027 I hope you figure your things out. Ask me if you’re stuck."
  }

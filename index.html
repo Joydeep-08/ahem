@@ -156,7 +156,7 @@ all(".stk").forEach(e=>{const v=ART[e.dataset.a];if(v.includes(".")){const i=new
  e.onpointerdown=v=>{on=1;sx=v.clientX-x;sy=v.clientY-y;e.setPointerCapture(v.pointerId)};
  e.onpointermove=v=>{if(on){x=v.clientX-sx;y=v.clientY-sy;e.style.translate=`${x}px ${y}px`}};
  e.onpointerup=e.onpointercancel=()=>on=0});
-all(".tapes span").forEach(s=>s.textContent="naya saal ✺ wahi purane log ✺ 2027 ✺ ".repeat(8));
+all(".tapes span").forEach(s=>s.textContent="new year ✺ same old people ✺ 2027 ✺ ".repeat(8));
 
 function go(id){["form","gate","count","story"].forEach(s=>$(s).classList.toggle("hide",s!==id));scrollTo(0,0)}
 function boom(x,y,n=40){const s=["✨","🎉","💖","⭐","🎊"];for(let i=0;i<n;i++){const e=document.createElement("span");e.className="fx";e.textContent=s[i%5];e.style.cssText=`left:${x}px;top:${y}px`;document.body.append(e);
@@ -175,7 +175,7 @@ Love:{aw:[["Most replayed","your laugh"],["Favourite place","next to you"],["Awa
  open:["Come here. You don’t have to explain anything.","I’m probably missing you more. Call.","Close your eyes. Think of our next date.","I chose you all year. I’d do it again."],
  cp:["One long hug, no timer","One date, fully planned by me","One argument you win","One lazy day, just us"],
  letter:"I kept trying to write something clever, but the truth is simple.\n\n2026 had you in it, and that made it a good year. The big days were nice, but I keep thinking about the small ones, the calls that went too long and the nothing that somehow felt like everything.\n\nIn 2027 I want more of that, with you."},
-Family:{aw:[["Most asked question","“khana khaya?”"],["Top skill","worrying in advance"],["Award","home, in human form"],["Gratitude level","off the chart"]],
+Family:{aw:[["Most asked question","“had your food?”"],["Top skill","worrying in advance"],["Award","home, in human form"],["Gratitude level","off the chart"]],
  caps:["the original team","home","we should do this more"],notes:["you did more than you let on","home feels like home because of you"],
  open:["You don’t have to be strong all the time.","I’m one call away. Actually call.","Rest. The worry can wait till morning.","Look at all you’ve carried. You’re doing well."],
  cp:["One full day of my time","One meal I cook (or order)","One phone lesson, very patient","One “yes, I’ll come home”"],
